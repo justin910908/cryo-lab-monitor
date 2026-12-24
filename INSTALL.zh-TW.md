@@ -63,8 +63,8 @@
 
 - **下載 ZIP**：在 GitHub 頁面按 Code，再按 Download ZIP，然後解壓縮。解壓縮出來的資料夾名稱帶有
   分支名稱，例如 `cryo-lab-monitor-main`。這樣取得的資料夾不是 git 儲存庫，所以不能使用
-  `git pull`，也不能執行 `tools/make_package.py`（這個工具會以「git ls-files 失敗」的錯誤停止，並在
-  輸出資料夾留下一個空的 ZIP，請把它刪掉）。
+  `git pull`，也不能執行 `tools/make_package.py`（這個工具會以「git ls-files 失敗」的錯誤停止，
+  不會建立任何資料夾或檔案）。
 
 放在哪裡：建議放在本機資料夾，例如 `C:\cryo-lab-monitor`。不要放在 OneDrive 這類雲端同步的
 資料夾裡。程式預設把 `settings.json`、日誌檔與資料檔寫在自己旁邊，同步中的檔案可能剛好在程式
@@ -111,12 +111,13 @@ setup_env.bat
    那個 Python 本身，不是裝進獨立的環境。不用 conda 又想要獨立環境的話，請改用 3.2 節。
 6. 執行 `pip install -r requirements.txt`。已經安裝的套件維持原來的版本，只下載缺少的套件。
    失敗時印出一行 `[ERROR]` 後停止。
-7. 執行 `pip install pytest`。
+7. 執行 `pip install pytest`。失敗時印出一行 `[WARN]` 後繼續，單元測試會被略過。
 8. 執行 `check_env.py --tests`：先做第 5 章的環境檢查，再跑單元測試（約 30 秒）。測試只使用
    這台電腦上模擬的儀器。
-9. 印出 `Done. Start the program with run_magnet_app.bat`，等你按任意鍵。
+9. 檢查沒有任何 `[FAIL]` 時，印出 `Done. Start the program with run_magnet_app.bat`，等你按任意鍵。
+   只要有一項 `[FAIL]`，就改印一行 `[ERROR]`，等你按任意鍵後以結束碼 1 結束。
 
-不論檢查結果如何，最後一行 `Done.` 都會印出來。請看它上面的輸出：不可以有 `[FAIL]`。
+所以看到 `Done.` 就表示沒有 `[FAIL]`。`[WARN]` 不會讓腳本停下來，仍請看一下它上面的輸出。
 各種結果的意義見第 5 章。兩個 `.bat` 自己印出的訊息一律是英文；`check_env.py` 的輸出則跟著
 介面語言。
 
@@ -500,8 +501,9 @@ python tools/make_package.py --out D:\transfer
 | （無） | 把 `cryo-lab-monitor_program_YYYYMMDD.zip` 寫到專案根目錄的 `dist\`。`dist/` 已被 git 忽略。 |
 | `--out 資料夾` | 改寫到指定的資料夾；資料夾不存在時會建立。 |
 | `--with-reference` | 另外產生 `cryo-lab-monitor_reference-docs_YYYYMMDD.zip`，見 8.3 節。 |
+| `-h`、`--help` | 顯示用法後結束，不打包。 |
 
-這個工具沒有 `--help` 選項，不認得的參數會被忽略。加上 `--help` 執行時，它會直接開始打包。
+不認得的參數會被拒絕：工具印出「不認得的參數：…」與用法後結束，不建立任何東西。
 
 程式 ZIP 的內容剛好是 git 追蹤的檔案（`git ls-files`），採用它們在工作資料夾裡目前的狀態，
 放在最上層的 `cryo-lab-monitor/` 資料夾底下。裡面沒有 `.git` 資料夾，也沒有被忽略或未追蹤的
@@ -513,7 +515,7 @@ python tools/make_package.py --out D:\transfer
 ```
 打包 C:\cryo-lab-monitor → D:\transfer
   程式 ZIP 只含 git 追蹤的檔案（不含 .git、未追蹤或被忽略的檔案）
-  cryo-lab-monitor_program_20261225.zip: 23 個檔案，原始 0.4 MB，ZIP 0.2 MB，檢查通過
+  cryo-lab-monitor_program_20261225.zip: 43 個檔案，原始 0.8 MB，ZIP 0.3 MB，檢查通過
   沒有打包原廠文件（reference/）。需要搬到自己的另一台電腦時加 --with-reference；那個 ZIP 不可公開散布。
 
 下列本機檔案沒有打包（不進版控），換電腦時請自己手動複製到新電腦的同一個位置：

@@ -19,6 +19,9 @@
     python tools/make_package.py                     輸出到 dist/
     python tools/make_package.py --out D:\\某處       輸出到指定資料夾（建議不要放在 OneDrive 同步的資料夾）
     python tools/make_package.py --with-reference    另外產生原廠文件的 ZIP（不可公開散布）
+    python tools/make_package.py --help              顯示用法（不打包）
+
+不認得的參數、或這個資料夾不是 git repo 時，會直接結束，不建立任何資料夾或檔案。
 """
 import datetime
 import os
@@ -51,10 +54,10 @@ def tracked_files():
     return sorted(p for p in r.stdout.decode("utf-8").split("\0") if p)
 
 
-def add_tracked(zf):
-    """只加入 git 追蹤、而且目前存在於工作目錄的檔案。"""
+def add_tracked(zf, files):
+    """只加入 git 追蹤（files：tracked_files() 的結果）、而且目前存在於工作目錄的檔案。"""
     n = size = 0
-    for rel in tracked_files():
+    for rel in files:
         parts = rel.split("/")
         if parts[0] in (".git", "reference", "BlueFors_docs") or (parts[-1] in NEVER_NAMES and not rel.startswith(CATALOG_PREFIX)):
             print(_("  略過 {rel}（不該打包的檔案）").format(rel=rel))
@@ -95,20 +98,44 @@ def build(path, add):
     return n
 
 
+def usage():
+    return _("用法（在專案根目錄；需要 git）：\n"
+             "  python tools/make_package.py [--out 資料夾] [--with-reference]\n"
+             "\n"
+             "  --out 資料夾        輸出到指定資料夾（預設是專案裡的 dist/）\n"
+             "  --with-reference    另外產生原廠文件的 ZIP（含版權、可能受保密義務約束的資料，不可公開散布）\n"
+             "  -h, --help          顯示這段說明，不打包")
+
+
 def main():
     args = sys.argv[1:]
-    with_reference = "--with-reference" in args
+    if "-h" in args or "--help" in args:
+        print(usage())
+        return
+    with_reference = False
     out = os.path.join(ROOT, "dist")
-    if "--out" in args:
-        i = args.index("--out")
-        if i + 1 >= len(args) or args[i + 1].startswith("--"):
-            sys.exit(_("--out 後面要接輸出資料夾"))
-        out = args[i + 1]
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--with-reference":
+            with_reference = True
+        elif a == "--out":
+            if i + 1 >= len(args) or args[i + 1].startswith("--"):
+                sys.exit(_("--out 後面要接輸出資料夾"))
+            i += 1
+            out = args[i]
+        else:                                   # 不認得的參數一律拒絕，不要默默照預設值打包
+            sys.exit(_("不認得的參數：{arg}").format(arg=a) + "\n\n" + usage())
+        i += 1
+    try:
+        files = tracked_files()                 # 先確認能列出追蹤檔，再建立資料夾與 ZIP，失敗時不留下空的 ZIP
+    except RuntimeError as ex:
+        sys.exit(str(ex))
     os.makedirs(out, exist_ok=True)
     stamp = datetime.date.today().strftime("%Y%m%d")
     print(_("打包 {root} → {out}").format(root=ROOT, out=out))
     print(_("  程式 ZIP 只含 git 追蹤的檔案（不含 .git、未追蹤或被忽略的檔案）"))
-    build(os.path.join(out, f"{TOP}_program_{stamp}.zip"), add_tracked)
+    build(os.path.join(out, f"{TOP}_program_{stamp}.zip"), lambda zf: add_tracked(zf, files))
 
     ref = os.path.join(ROOT, "reference")
     if with_reference:

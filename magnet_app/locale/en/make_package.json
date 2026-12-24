@@ -15,5 +15,7 @@
   "  {rel}（存在）": "  {rel} (present)",
   "  {rel}（這台電腦上沒有）": "  {rel} (not on this computer)",
   "  settings.json 可能含明文 API key；magnet_config.json 是這台設備的磁鐵設定，沒有它新電腦只能用模擬模式。": "  settings.json may contain the API key in plain text; magnet_config.json is the magnet configuration of this system, and without it the new computer can only run in simulation mode.",
-  "完成。把 ZIP 複製到新電腦，解壓縮後照 INSTALL.zh-TW.md 操作。": "Done. Copy the ZIP to the new computer, unzip it and follow the installation instructions in the project folder."
+  "完成。把 ZIP 複製到新電腦，解壓縮後照 INSTALL.zh-TW.md 操作。": "Done. Copy the ZIP to the new computer, unzip it and follow the installation instructions in the project folder.",
+  "用法（在專案根目錄；需要 git）：\n  python tools/make_package.py [--out 資料夾] [--with-reference]\n\n  --out 資料夾        輸出到指定資料夾（預設是專案裡的 dist/）\n  --with-reference    另外產生原廠文件的 ZIP（含版權、可能受保密義務約束的資料，不可公開散布）\n  -h, --help          顯示這段說明，不打包": "Usage (from the project root; needs git):\n  python tools/make_package.py [--out FOLDER] [--with-reference]\n\n  --out FOLDER        write to the given folder (default: dist/ inside the project)\n  --with-reference    also build the vendor-documents ZIP (copyrighted, possibly confidential material; must not be distributed publicly)\n  -h, --help          show this help and exit without packaging",
+  "不認得的參數：{arg}": "Unknown argument: {arg}"
 }

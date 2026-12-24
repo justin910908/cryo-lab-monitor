@@ -53,7 +53,14 @@ if errorlevel 1 (
     exit /b 1
 )
 %PY% -m pip install pytest
+if errorlevel 1 echo [WARN] pytest could not be installed; the unit tests will be skipped.
 %PY% check_env.py --tests
+if errorlevel 1 (
+    echo.
+    echo [ERROR] The environment check reported [FAIL]. Fix the items marked [FAIL] above, then run setup_env.bat again.
+    pause
+    exit /b 1
+)
 echo.
 echo Done. Start the program with run_magnet_app.bat
 pause

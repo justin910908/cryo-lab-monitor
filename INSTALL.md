@@ -72,8 +72,7 @@ Choose one:
   extract it. The extracted folder is named after the branch, for example
   `cryo-lab-monitor-main`. A copy obtained this way is not a git repository, so
   `git pull` and `tools/make_package.py` do not work in it (the tool stops with
-  a `git ls-files failed` error and leaves an empty ZIP in the output folder;
-  delete it).
+  a `git ls-files failed` error before it creates any folder or file).
 
 Where to put it: a local folder such as `C:\cryo-lab-monitor` is recommended.
 Avoid folders synchronised by a cloud service such as OneDrive. The program
@@ -129,14 +128,18 @@ It contacts no instrument. The only network access is the Python package index
 6. Runs `pip install -r requirements.txt`. Packages that are already installed
    are left at their current version; only missing ones are downloaded. On
    failure it prints an `[ERROR]` line and stops.
-7. Runs `pip install pytest`.
+7. Runs `pip install pytest`. If that fails it prints a `[WARN]` line and
+   continues; the unit tests are then skipped.
 8. Runs `check_env.py --tests`: the environment check of section 5 followed by
    the unit tests (about 30 seconds). The tests use simulated instruments on
    this computer only.
-9. Prints `Done. Start the program with run_magnet_app.bat` and waits for a key.
+9. If the check reported no `[FAIL]`, prints
+   `Done. Start the program with run_magnet_app.bat` and waits for a key. If
+   any item is `[FAIL]`, it prints an `[ERROR]` line instead, waits for a key
+   and ends with exit code 1.
 
-The final `Done.` line is printed whatever the check found. Read the output
-above it: there must be no `[FAIL]` line. Section 5 explains the result lines.
+`Done.` therefore means there was no `[FAIL]`. `[WARN]` lines do not stop the
+script, so still read the output above it. Section 5 explains the result lines.
 The messages of the two `.bat` scripts themselves are always in English; the
 output of `check_env.py` follows the interface language.
 
@@ -578,9 +581,10 @@ python tools/make_package.py --out D:\transfer
 | (none) | Writes `cryo-lab-monitor_program_YYYYMMDD.zip` to `dist\` in the project root. `dist/` is ignored by git. |
 | `--out FOLDER` | Writes to `FOLDER` instead; the folder is created if needed. |
 | `--with-reference` | Also writes `cryo-lab-monitor_reference-docs_YYYYMMDD.zip`, see section 8.3. |
+| `-h`, `--help` | Prints the usage and exits without packaging. |
 
-The tool has no `--help` option and ignores arguments it does not know. Running
-it with `--help` builds the package.
+An argument the tool does not know is refused: it prints
+`Unknown argument: ...` with the usage and exits without creating anything.
 
 The program ZIP contains exactly the files that git tracks (`git ls-files`),
 in the state they have in your working folder, under a top-level folder
@@ -593,7 +597,7 @@ Output of a run (English interface):
 ```
 Packaging C:\cryo-lab-monitor → D:\transfer
   The program ZIP contains only files tracked by git (no .git, no untracked or ignored files)
-  cryo-lab-monitor_program_20261225.zip: 23 file(s), 0.4 MB uncompressed, ZIP 0.2 MB, integrity check passed
+  cryo-lab-monitor_program_20261225.zip: 43 file(s), 0.8 MB uncompressed, ZIP 0.3 MB, integrity check passed
   The vendor documents (reference/) were not packaged. Add --with-reference when moving to another computer of your own; that ZIP must not be distributed publicly.
 
 The following local files were not packaged (they are not under version control); when moving to another computer, copy them by hand to the same location:
