@@ -1,0 +1,77 @@
+# 原廠文件、驅動安裝包、測試報告、溫度計校正檔（版權 / CONFIDENTIAL / 檔案過大）不進版控
+reference/
+BlueFors_docs/
+*.pdf
+*.xlsm
+*.jar
+
+# 辦公室文件（原廠報告、規格書常見格式）
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+
+# 溫度計校正曲線常見格式
+*.340
+*.dat
+*.cof
+
+# 安裝程式與壓縮檔
+*.exe
+*.msi
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# 金鑰、憑證、環境變數檔
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+.env
+.env.*
+
+# Notebook（輸出裡可能有 API key 或設備資料）
+*.ipynb
+.ipynb_checkpoints/
+
+# 打包 / 建置輸出（tools/make_package.py）
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# 本機設定：settings.json 可能含明文 API key；magnet_config.json 是這台設備的 430 位址、名稱、序號與磁鐵參數
+# （repo 裡只放範例檔 magnet_app/magnet_config.example.json）
+settings.json
+magnet_config*.json*
+!magnet_config.example.json
+!/magnet_app/tests/magnet_config_for_tests.json
+# 這個同名檔是 magnet_config.py 的英文介面對照表，不是設定檔
+!/magnet_app/locale/*/magnet_config.json
+
+# 執行時產生的檔案
+magnet_app/measure_hook.py
+magnet_app/sweep_data/
+*.log
+*.csv
+*.gif
+
+# 編輯器 / 系統
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

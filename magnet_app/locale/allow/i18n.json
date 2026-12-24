@@ -1,0 +1,4 @@
+[
+  {"literal": "繁體中文", "reason": "language name, always shown in its own language"},
+  {"literal": "Auto / 自動", "reason": "bilingual label for the automatic language choice, shown before a language is known"}
+]

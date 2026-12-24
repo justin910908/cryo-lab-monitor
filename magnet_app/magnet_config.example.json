@@ -1,0 +1,49 @@
+{
+  "_readme": [
+    "EXAMPLE ONLY - every value below is an illustrative placeholder, NOT data for any real magnet.",
+    "Copy this file to magnet_config.json (same folder; it is git-ignored), replace EVERY value with the ones from YOUR OWN magnet specification sheet and from the actual settings of YOUR three AMI Model 430 programmers, then delete the \"_example\" line. While \"_example\" is true the program refuses to connect to or operate real hardware (simulation mode still works).",
+    "Wrong values can quench or damage a superconducting magnet. If you are not sure about a value, do not guess: read it from the 430 front panel / MagnetDAQ and from the magnet manufacturer's documents.",
+    "Keys that start with \"_\" are comments and are ignored. Any other unknown key, a missing key, a wrong type, NaN/Infinity, or a number that is not > 0 makes the file invalid.",
+    "axes: exactly the three axes x, y, z - one Model 430 per axis.",
+    "ip: network address of that axis' Model 430 (as shown on its front panel / network setup).",
+    "name: the 430's IP name (reply to IPNAME?). The program refuses to run unless the connected unit's name contains this text. At least 3 characters, different for each axis, and no axis' name may be part of another's.",
+    "serial: the 430's serial number as it appears in its *IDN? reply (typically 430-YY-NNN). The program refuses to run unless *IDN? contains this text. At least 5 characters, different for each axis.",
+    "coil_constant_t_per_a: coil constant in tesla per ampere, exactly as stored in that 430 (COIL? with field units set to tesla). Must match the 430 within 2e-5 T/A.",
+    "current_limit_a: the current limit stored in that 430 (CURR:LIM?), in amperes. Must match the 430 within 1e-3 A and must not exceed the rated current on your specification sheet.",
+    "field_limit_t: the highest field (tesla) this software may ever request on that axis. Must not exceed coil_constant_t_per_a x current_limit_a nor the rated field on your specification sheet, and must equal the upper bound of the 430's single ramp segment (within 2e-3 T). The z value is also the limit for pure-Z operation.",
+    "ramp_rate_t_per_min: software ceiling for the ramp rate in tesla per minute. The 430's own ramp rate must not be higher than this. Choose a value at or below the rated ramp rate on your specification sheet; the three axes always move together at the lowest of all caps.",
+    "The 430s must be set to field units = tesla and ramp-rate time units = minutes, with exactly ONE ramp segment each.",
+    "NOT in this file: the allowed region for the combined vector (VECTOR_CONFIG in vector_sweep_core.py: a sphere of 1 T in any direction plus the pure-Z line up to axes.z.field_limit_t) and the 4.2 K temperature limit. Those match a 3-1-1 T vector magnet; if your magnet's combined-field rating differs you must change them in the code before use.",
+    "繁體中文：這是範例檔，數值全是佔位值。請複製成 magnet_config.json，依照你自己的磁鐵規格書與三台 430 的實際設定改掉每一個值，再刪掉 \"_example\" 那一行。填錯可能造成失超或損壞磁鐵。"
+  ],
+  "_example": true,
+  "axes": {
+    "x": {
+      "ip": "192.0.2.11",
+      "name": "X-AXIS",
+      "serial": "430-00-001",
+      "coil_constant_t_per_a": 0.016,
+      "current_limit_a": 65.0,
+      "field_limit_t": 1.0,
+      "ramp_rate_t_per_min": 0.05
+    },
+    "y": {
+      "ip": "192.0.2.12",
+      "name": "Y-AXIS",
+      "serial": "430-00-002",
+      "coil_constant_t_per_a": 0.016,
+      "current_limit_a": 65.0,
+      "field_limit_t": 1.0,
+      "ramp_rate_t_per_min": 0.05
+    },
+    "z": {
+      "ip": "192.0.2.13",
+      "name": "Z-AXIS",
+      "serial": "430-00-003",
+      "coil_constant_t_per_a": 0.044,
+      "current_limit_a": 70.0,
+      "field_limit_t": 3.0,
+      "ramp_rate_t_per_min": 0.05
+    }
+  }
+}

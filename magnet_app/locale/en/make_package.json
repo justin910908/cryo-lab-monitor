@@ -1,0 +1,19 @@
+{
+  "找不到 git：這個工具只打包 git 追蹤的檔案，請先安裝 git": "git not found: this tool only packages files tracked by git; please install git first",
+  "git ls-files 失敗（這個資料夾不是 git repo？）：{detail}": "git ls-files failed (is this folder a git repository?): {detail}",
+  "  略過 {rel}（不該打包的檔案）": "  Skipped {rel} (a file that must not be packaged)",
+  "  略過 {rel}（已追蹤但工作目錄裡沒有這個檔案）": "  Skipped {rel} (tracked, but missing from the working directory)",
+  "{path} 裡的 {bad} 損壞": "{bad} in {path} is corrupted",
+  "  {name}: {n} 個檔案，原始 {raw_mb:.1f} MB，ZIP {zip_mb:.1f} MB，檢查通過": "  {name}: {n} file(s), {raw_mb:.1f} MB uncompressed, ZIP {zip_mb:.1f} MB, integrity check passed",
+  "--out 後面要接輸出資料夾": "--out must be followed by the output folder",
+  "打包 {root} → {out}": "Packaging {root} → {out}",
+  "  程式 ZIP 只含 git 追蹤的檔案（不含 .git、未追蹤或被忽略的檔案）": "  The program ZIP contains only files tracked by git (no .git, no untracked or ignored files)",
+  "  !!! 警告 / WARNING !!!\n  下面這個 ZIP 內含原廠文件：有版權，而且可能受保密義務約束（CONFIDENTIAL）。\n  只能自己留存或在實驗室內部搬移；不可公開、不可上傳到 GitHub（含 Releases）、雲端分享連結或任何公開位置。\n  This ZIP contains copyrighted and possibly confidential vendor material. It must NOT be published,\n  uploaded to GitHub (including Releases) or shared publicly.": "  !!! WARNING !!!\n  The ZIP below contains vendor documents: they are copyrighted and may be subject to confidentiality obligations (CONFIDENTIAL).\n  Keep it for yourself or move it within your own lab only. It must NOT be published, uploaded to GitHub (including Releases),\n  shared through a cloud link or placed in any public location.",
+  "  沒有 reference/ 資料夾，沒有原廠文件可以打包": "  There is no reference/ folder, so there are no vendor documents to package",
+  "  沒有打包原廠文件（reference/）。需要搬到自己的另一台電腦時加 --with-reference；那個 ZIP 不可公開散布。": "  The vendor documents (reference/) were not packaged. Add --with-reference when moving to another computer of your own; that ZIP must not be distributed publicly.",
+  "下列本機檔案沒有打包（不進版控），換電腦時請自己手動複製到新電腦的同一個位置：": "The following local files were not packaged (they are not under version control); when moving to another computer, copy them by hand to the same location:",
+  "  {rel}（存在）": "  {rel} (present)",
+  "  {rel}（這台電腦上沒有）": "  {rel} (not on this computer)",
+  "  settings.json 可能含明文 API key；magnet_config.json 是這台設備的磁鐵設定，沒有它新電腦只能用模擬模式。": "  settings.json may contain the API key in plain text; magnet_config.json is the magnet configuration of this system, and without it the new computer can only run in simulation mode.",
+  "完成。把 ZIP 複製到新電腦，解壓縮後照 INSTALL.zh-TW.md 操作。": "Done. Copy the ZIP to the new computer, unzip it and follow the installation instructions in the project folder."
+}

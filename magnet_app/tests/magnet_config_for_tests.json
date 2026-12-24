@@ -1,0 +1,32 @@
+{
+  "_readme": "Configuration used ONLY by the automated tests (conftest.py and gui_e2e.py point MAGNET_CONFIG_FILE here). Invented values for the fake instruments in tests/; not data for any real magnet. Do not copy this for real hardware.",
+  "axes": {
+    "x": {
+      "ip": "192.0.2.21",
+      "name": "TEST_X-AX",
+      "serial": "430-99-001",
+      "coil_constant_t_per_a": 0.016,
+      "current_limit_a": 65.0,
+      "field_limit_t": 1.0,
+      "ramp_rate_t_per_min": 0.05
+    },
+    "y": {
+      "ip": "192.0.2.22",
+      "name": "TEST_Y-AX",
+      "serial": "430-99-002",
+      "coil_constant_t_per_a": 0.016,
+      "current_limit_a": 65.0,
+      "field_limit_t": 1.0,
+      "ramp_rate_t_per_min": 0.05
+    },
+    "z": {
+      "ip": "192.0.2.23",
+      "name": "TEST_Z-AX",
+      "serial": "430-99-003",
+      "coil_constant_t_per_a": 0.044,
+      "current_limit_a": 70.0,
+      "field_limit_t": 3.0,
+      "ramp_rate_t_per_min": 0.05
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {"literal": "語言 / Language", "reason": "language selector label, deliberately shown in both languages whatever the interface language is"},
+  {"literal": "重新啟動程式後生效 / Takes effect after restarting the program", "reason": "language selector hint, deliberately shown in both languages"},
+  {"literal": "介面語言已儲存，重新啟動程式後生效。 / Interface language saved; restart the program to apply it.", "reason": "language change notice, deliberately shown in both languages"},
+  {"literal": "介面語言尚未儲存（{error}）：請按「{button}」後重新啟動程式。 / Interface language not saved ({error}): press \"{button}\", then restart the program.", "reason": "language change notice, deliberately shown in both languages"},
+  {"literal": "注意：環境變數 MAGNET_APP_LANG 優先於這個設定。 / Note: the MAGNET_APP_LANG environment variable overrides this setting.", "reason": "language change notice, deliberately shown in both languages"}
+]
